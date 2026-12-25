@@ -1,6 +1,6 @@
 # Dalla stima al costo del servizio
 
-[Progetto](../README.md) · [English](README.en.md) · [Replica sui dati individuali](../research/README.md)
+[Progetto](../README.it.md) · [English](README.en.md) · [Replica sui dati individuali](../research/README.md)
 
 ## Un controllo con la calcolatrice
 

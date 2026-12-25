@@ -1,41 +1,59 @@
-# Conviene pagare per scegliere a chi inviare le email?
+# Email Targeting and Incremental Margin
 
-[English](README.en.md) · [Dashboard IT](https://salvatore-megna.github.io/Salvatore-Megna/Marketing/it/index.html) · [Dashboard EN](https://salvatore-megna.github.io/Salvatore-Megna/Marketing/en/index.html) · [PDF IT](reports/Marketing_Megna_IT.pdf)
+**Python · SQL · Randomised experiments · Causal inference**
 
-*Esperimento randomizzato su 64.000 clienti · Confronto esplorativo tra liste*
+A retailer can email 500 of every 1,000 eligible customers. A service offers to select the recipients for &#36;20 using what customers bought and how recently they bought it. I used a randomised experiment to estimate how much the retailer would gain from the campaign and how much it would gain by paying for a different mailing list.
 
-Per 20 &#36; un servizio esamina 1.000 clienti idonei e ne seleziona 500 per categoria di prodotto e data dell’ultimo acquisto. Rispetto al mancato invio, il margine stimato al netto del servizio è di **+137,80 &#36;**.
+## Reports and dashboards
 
-**Prima di pagare il servizio, farei una prova.** Se il negozio sceglie i clienti per categoria, il guadagno stimato è di **9,61 &#36;**. Se dà la precedenza agli acquisti più recenti, il margine stimato scende di **5,84 &#36;**. In entrambi i casi il segno della variazione resta incerto.
+| Resource | English | Italiano |
+| --- | --- | --- |
+| Dashboard | [Open dashboard](https://salvatore-megna.github.io/Salvatore-Megna/Marketing/en/index.html) | [Apri la dashboard](https://salvatore-megna.github.io/Salvatore-Megna/Marketing/it/index.html) |
+| Analysis | [Read the study](README.en.md) | [Leggi lo studio](README.it.md) |
+| PDF | [One-page overview](docs/project-page.pdf) | [Rapporto completo · 30 pagine](reports/Marketing_Megna_IT.pdf) |
 
-[![Al netto del servizio, il margine stimato varia di +9,61 dollari rispetto alla categoria e di −5,84 rispetto all’ultimo acquisto. Entrambi gli intervalli appaiati al 95% comprendono zero.](assets/preview-it.svg)](https://salvatore-megna.github.io/Salvatore-Megna/Marketing/it/index.html)
+## At a glance
 
-Il vantaggio rispetto al mancato invio ha un intervallo al 95% da +51,08 a +224,52 &#36;. Le stime si riferiscono a 14 giorni e ipotizzano un margine sulle vendite del 30%, invii gratuiti e nessuna commissione.
+| Study design | Details |
+| --- | --- |
+| Data | Kevin Hillstrom’s 2008 email experiment with 64,000 customers |
+| Assignment | Menswear email, womenswear email or no email |
+| Evaluation | 21,333 customers for development and 42,667 for evaluation |
+| Comparison | Same menswear email and send volume, different selection rules |
+| Outcome | Incremental margin over 14 days per 1,000 eligible customers |
 
-## Quanto cambia la lista
+## Key results
 
-Se il negozio sceglie i destinatari in base alla categoria dei capi acquistati, il servizio sostituisce circa 223 destinatari su 500. Per recuperare i 20 &#36; bastano in media 9 centesimi di margine in più per sostituzione. Se il negozio dà già la precedenza agli acquisti recenti, cambiano appena 37 destinatari. Per coprire lo stesso costo occorrono circa 55 centesimi a sostituzione.
+**The campaign appeared profitable. The case for buying the list depended on how the retailer already selected customers.** The estimates below include the &#36;20 fee and assume a 30% sales margin, zero delivery cost and no commission.
 
-Lo stesso cambio di lista può dare risultati diversi a seconda dei clienti osservati. Rispetto alla categoria, il guadagno netto iniziale di **9,61 &#36;** diventa una perdita media di **9,30 &#36;** su cinque blocchi della stessa campagna, valutati a turno. Nella dashboard, **Quanto è robusto il risultato?** mostra i cinque confronti al variare del prezzo.
+| Current practice | Estimated change in margin | 95% confidence interval |
+| --- | ---: | ---: |
+| Send no email | +&#36;137.80 | +&#36;51.08 to +&#36;224.52 |
+| Select by purchase category | +&#36;9.61 | −&#36;41.47 to +&#36;60.70 |
+| Select the most recent buyers | −&#36;5.84 | −&#36;32.81 to +&#36;21.14 |
 
-## Che cosa ha misurato l’esperimento
+[![For both existing mailing lists the 95% confidence interval for switching to the paid service includes zero.](assets/preview-en.svg)](https://salvatore-megna.github.io/Salvatore-Megna/Marketing/en/index.html)
 
-Nell’[esperimento pubblicato da Kevin Hillstrom nel 2008](https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html?m=0) il rivenditore ha assegnato a sorte 64.000 clienti a tre gruppi. Le alternative erano un’email sulla collezione uomo, una sulla collezione donna o nessun invio. Il gruppo senza email permette di stimare quanto i clienti avrebbero speso comunque. L’apertura dei messaggi non è osservata.
+The service replaces about 223 recipients on the category list but only 37 on the recency list. To cover the same fee, each replacement would need to earn about 9 cents in the first case and 55 cents in the second.
 
-Ho riservato 21.333 clienti allo sviluppo e 42.667 alla valutazione. Per confrontare le liste ho mantenuto fisso il messaggio sulla collezione uomo e stimato il margine di ciascuna strategia sugli stessi clienti con il metodo AIPW (*augmented inverse probability weighting*). L’idea di combinare categoria e data è nata dopo i primi risultati. **Il confronto tra liste è esplorativo.** Gli intervalli al 95% riguardano i singoli confronti e non correggono per la scelta della regola a risultati noti.
+## Methodology
 
-L’archivio non indica quale lista userebbe oggi il negozio. Prima di acquistare il servizio, confronterei la lista proposta con quella realmente in uso. Fra i clienti per cui le decisioni divergono, sorteggerei l’invio e misurerei il margine netto a 60 giorni, tenendo conto anche dei resi e degli sconti.
+I used the random assignment to estimate what customers would have spent without an email. I then compared the targeting rules on the same customers using augmented inverse probability weighting (AIPW).
 
-## Riprodurre il risultato
+I developed the combined rule after inspecting the initial results. The comparisons are exploratory, and each interval covers a single comparison. Before buying the service, I would run a trial among customers selected by just one of the two competing lists.
 
-Per consultare la dashboard offline, estrai il progetto e apri `docs/it/index.html` o `docs/en/index.html` in un browser con JavaScript attivo. Grafici ed esportazioni CSV funzionano offline.
+## Reproduce the results
 
-Dalla radice del progetto, con Python 3.10 o successivo e senza pacchetti aggiuntivi, il comando seguente ricalcola i tre saldi, verifica la media dei cinque gruppi e rigenera in memoria le due figure dal [CSV della dashboard](assets/Marketing_cambio_lista.csv).
+With Python 3.10 or later, run the following command from the repository root. It uses the standard library to recalculate the estimates from the [published CSV](assets/Marketing_cambio_lista.csv) and check the figures.
 
 ```sh
 python -B -m analysis
 ```
 
-La [guida ai calcoli](guide/README.md) spiega come cambiare il prezzo, verificare gli intervalli e ricostruire gli HTML. La [replica in Python e SQL](research/README.md) descrive come risalire dai dati individuali alle stime. Richiede una copia del dataset ottenuta separatamente.
+## Repository contents
 
-**Salvatore Megna** · [Fonti, contributi e software](THIRD_PARTY.md)
+- [Calculation guide](guide/README.en.md) and [Python and SQL replication from customer records](research/README.en.md)
+- [One-page overview in LaTeX](docs/project-page.tex)
+- [Data sources and acknowledgements](THIRD_PARTY.md)
+
+For offline use, extract the repository and open `docs/en/index.html` or `docs/it/index.html`.

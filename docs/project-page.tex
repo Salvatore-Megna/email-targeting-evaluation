@@ -1,0 +1,51 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,textcomp,booktabs,microtype}
+\usepackage[top=2.3cm,bottom=2.2cm,left=2.7cm,right=2.7cm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Salvatore Megna},pdftitle={Email Targeting and Incremental Margin},pdflang={en}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\topic}[1]{\par\addvspace{13pt}\textbf{#1}\par\nopagebreak}
+\newcommand{\eur}{\texteuro}
+\renewcommand{\arraystretch}{1.18}
+\begin{document}
+\begin{center}
+{\Large\bfseries Email Targeting and Incremental Margin}\\[0.65em]
+{\normalsize Salvatore Megna}\\[0.25em]
+{\small Data Science / Statistical Research}
+\end{center}
+\topic{Research question}
+A retailer can pay \$20 to select 500 email recipients from 1,000 customers using their purchase categories and how recently they bought. Would that service earn enough extra margin to cover its fee if the retailer already targets customers using one of these criteria?
+
+\topic{Data and methods}
+In Kevin Hillstrom's 2008 experiment, the retailer randomly assigned 64,000 customers to a menswear email, a womenswear email or no email. I used 21,333 customers for development and 42,667 for evaluation. Holding the menswear email fixed, I estimated the margin for each strategy using augmented inverse probability weighting.
+
+\topic{What the service adds after the fee}
+The estimated gain depends on the retailer's current practice. I estimated 14-day margin per 1,000 eligible customers assuming a 30\% margin on sales, no sending costs and no commission.
+
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Current practice & Change in margin & 95\% confidence interval \\
+\midrule
+Send no email & +\$137.80 & +\$51.08 to +\$224.52 \\
+Target by category & +\$9.61 & $-$\$41.47 to +\$60.70 \\
+Target recent buyers & $-$\$5.84 & $-$\$32.81 to +\$21.14 \\
+\bottomrule
+\end{tabular*}
+
+The service replaces about 223 recipients on the category list but only 37 on the recent buyers list. Each replacement must generate about 9 cents or 55 cents, respectively, in extra margin to cover the fee.
+
+\topic{Should the retailer buy the service?}
+I would run a pilot first. Both confidence intervals for switching from a single targeting rule include zero. I combined the two criteria after seeing the initial results, so these comparisons are exploratory. Each interval covers a single comparison without adjusting for the choice of strategy.
+
+I would compare the proposed list with the retailer's actual list. Among customers on just one list, I would randomize who receives the email and track net margin for 60 days, allowing for returns and discounts.
+
+\topic{Verify the results from published aggregates}
+{\small\ttfamily python -B -m analysis\par}
+\vfill
+\noindent{\small\href{https://github.com/Salvatore-Megna/email-targeting-evaluation}{\underline{GitHub}}\hfill\href{https://salvatore-megna.github.io/Salvatore-Megna/Marketing/en/index.html}{\underline{Interactive dashboard}}}
+\end{document}

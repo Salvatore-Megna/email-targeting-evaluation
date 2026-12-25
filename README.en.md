@@ -1,6 +1,6 @@
 # Is it worth paying to choose who gets your email?
 
-[Italiano](README.md) · [Dashboard EN](https://salvatore-megna.github.io/Salvatore-Megna/Marketing/en/index.html) · [Dashboard IT](https://salvatore-megna.github.io/Salvatore-Megna/Marketing/it/index.html) · [PDF (IT)](reports/Marketing_Megna_IT.pdf)
+[Project home](README.md) · [Italiano](README.it.md) · [Dashboard](https://salvatore-megna.github.io/Salvatore-Megna/Marketing/en/index.html) · [One-page overview (PDF)](docs/project-page.pdf)
 
 *Randomized experiment with 64,000 customers · Exploratory comparison of mailing lists*
 

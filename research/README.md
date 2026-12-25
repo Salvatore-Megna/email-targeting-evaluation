@@ -1,6 +1,6 @@
 # Replica del confronto fra liste
 
-[English](README.en.md) · [Progetto](../README.md)
+[English](README.en.md) · [Progetto](../README.it.md)
 
 La prova decisiva per il negozio è a parità di messaggio e di volume. Se la nuova lista e quella abituale raggiungono lo stesso cliente, il suo contributo si annulla nel confronto. Calcolare prima la differenza per ogni idoneo consente di misurare anche l’incertezza del cambio di lista.
 

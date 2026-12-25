@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Salvatore Megna">
+<meta name="description" content="Conviene pagare per scegliere a chi inviare le email? Una simulazione economica con i risultati aggregati dell’esperimento di Hillstrom.">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Conviene pagare per scegliere a chi inviare le email? | Salvatore Megna</title>
+<style>
+@@FONT@@
+@@CSS@@
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24"><path d="M1 2H31V22H1Z" fill="#374e5c"/><path d="M1 2 16 14 31 2M1 22l12-10m6 0 12 10" fill="none" stroke="#fff" stroke-width="1.65"/></svg> <b>Email marketing</b><span>Salvatore Megna</span></div>
+<nav aria-label="Analisi"><button id="lists" aria-pressed="true" aria-controls="comparison">Cambio di lista</button><button id="total" aria-pressed="false" aria-controls="campaign">Intera campagna</button></nav>
+<div class="extra"><button id="reset" title="Ripristina tutte le ipotesi" aria-label="Ripristina tutte le ipotesi"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10A8.3 8.3 0 1 1 5 17M3.3 4v6H10"/></svg><span>Ripristina</span></button>
+<button id="info" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 10v7m0-11v2"/></svg>Informazioni</button></div>
+</header>
+<main>
+<noscript>Apri questo file in un browser con JavaScript attivo.</noscript>
+<div class="mast"><div id="titles"><div id="listIntro">
+<div class="experiment">Esperimento randomizzato su 64.000 clienti<span>Confronto esplorativo tra liste</span></div>
+<h1 id="titleList">Conviene pagare per scegliere <em>a chi inviare le email?</em></h1>
+<p class="intro">Un negozio può inviare un’email a <b>500 clienti su 1.000</b>. Un servizio li sceglie in base alla categoria dei capi acquistati e alla data dell’ultimo acquisto. Quanto conviene spendere per utilizzarlo?</p></div>
+<div id="allIntro" hidden><h1 id="titleCamp">Quanto rende <em>l’intera campagna?</em></h1>
+<p class="intro">Modifica il numero di invii e i costi per confrontare cinque strategie con il <b>mancato invio</b>. La commissione si applica a tutte le vendite ai destinatari, comprese quelle che il negozio avrebbe realizzato comunque.</p>
+</div></div>
+<div class="art">@@ART@@</div></div>
+<section id="comparison" aria-labelledby="titleList">
+<div class="columns">
+<figure>
+<h2 class="question">Chi riceve l’email con la nuova lista?</h2>
+<div class="selector"><b>Lista di partenza</b><div class="toggle" role="group" aria-label="Priorità di partenza"><button id="category" aria-pressed="true">Categoria</button><button id="recent" aria-pressed="false">Ultimo acquisto</button></div></div>
+<dl class="rulePair">
+<div><dt id="ruleName">Categoria</dt><dd id="ruleText"></dd></div>
+<div><dt>Categoria e data</dt><dd>Prima chi ha acquistato in entrambe le categorie, poi chi ha scelto una sola categoria. In ogni gruppo ha la precedenza chi ha comprato più di recente.</dd></div>
+</dl>
+<div class="flowline"><div>Dei 500 destinatari, <b id="remain"></b> restano in lista e <strong id="changes"></strong> vengono sostituiti.</div>
+<button id="watch" type="button" aria-label="Segui i clienti che entrano nella lista proposta" aria-controls="flow" aria-pressed="false"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none"><path id="playIcon" d="M3 1L14 8 3 15Z" fill="currentColor"/></svg><span>Segui chi entra</span></button></div>
+<div class="flowtitle"><span id="start"></span><svg height="15" viewBox="0 0 54 15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 7h51m-6-6 7 6-7 6"/></svg><span>Categoria e data</span></div>
+<svg id="flow" aria-label="Clienti assegnati alle liste" role="group" aria-describedby="reading"></svg>
+<figcaption id="reading" aria-live="polite"></figcaption>
+<button id="toCost" aria-controls="pricePanel">Torna al costo del servizio <span aria-hidden="true">↑</span></button>
+</figure>
+<article id="pricePanel" aria-label="Le due decisioni economiche">
+<section class="firstDecision" aria-labelledby="yieldQ">
+<h2 class="question" id="yieldQ">Quanto rende la campagna?</h2>
+<p class="unitLine">Margine netto stimato in 14 giorni per 1.000 clienti rispetto al mancato invio.</p>
+<div id="barGroup">
+<div id="yieldBars" role="group" aria-labelledby="yieldQ" aria-describedby="barNote">
+<div class="strategy" id="strategy-none">
+<span>Nessun invio</span><span class="measure" aria-hidden="true"><i></i><em>Riferimento</em></span>
+<strong id="barValue-none"></strong></div>
+<div class="strategy" id="strategy-category">
+<span>Categoria</span><span class="measure" aria-hidden="true"><i></i></span>
+<strong id="barValue-category"></strong><span class="barCI" hidden><span>IC 95%</span><span id="barCI-category"></span></span></div>
+<div class="strategy" id="strategy-recent">
+<span>Ultimo acquisto</span><span class="measure" aria-hidden="true"><i></i></span>
+<strong id="barValue-recent"></strong><span class="barCI" hidden><span>IC 95%</span><span id="barCI-recent"></span></span></div>
+<div class="strategy" id="strategy-dual_recent">
+<span>Categoria e data</span><span class="measure" aria-hidden="true"><i></i></span>
+<strong id="barValue-dual_recent"></strong><span class="barCI" hidden><span>IC 95%</span><span id="barCI-dual_recent"></span></span></div>
+</div>
+<div class="barfoot"><span id="barWinner"></span>
+<button id="toggleCI" type="button" aria-expanded="false" aria-controls="yieldBars"><span>Intervalli al 95%</span><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.6" d="M1 1L6 6L11 1"/></svg></button></div>
+</div>
+<p id="barNote">Margine del 30%, nessuna commissione e invii gratuiti.</p>
+</section>
+<section class="secondDecision" aria-labelledby="marginQ">
+<h2 class="question" id="marginQ">Conviene pagare per cambiare criterio di selezione?</h2>
+<div class="cost">
+ <div class="sticker"><label for="price">Costo per selezionare 500 destinatari su 1.000 clienti <span>Si applica solo a «Categoria e data».</span></label><span id="dragHint" class="sr">Trascina la barra o scrivi il costo totale in dollari.</span></div>
+ <span class="box"><input type="text" inputmode="decimal" autocomplete="off" id="price" value="20" aria-describedby="warning" aria-label="Costo in dollari per selezionare 500 destinatari su 1.000 clienti"><span>$</span></span>
+ <div class="slide">
+  <div class="rail" id="rail">
+   <div class="fill" aria-hidden="true"></div>
+   <div class="groove" aria-hidden="true"><div class="knob"><svg viewBox="0 0 42 28" width="42" height="28"><path d="M13 9L8 14l5 5m16-10 5 5-5 5" stroke="white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 7v14M23 7v14" stroke="white" stroke-width="1.6" opacity=".8"/></svg></div></div>
+   <input id="slider" type="range" min="0" max="60" step="0.01" value="20" aria-label="Costo in dollari per selezionare 500 destinatari su 1.000 clienti" aria-describedby="dragHint" aria-controls="arcResult barGroup">
+  </div>
+  <div class="endsCost">
+   <button id="free" title="Azzera il costo di selezione" aria-label="Azzera il costo di selezione">0 $</button>
+   <button type="button" id="even" title="Imposta il costo per cui il saldo stimato si arrotonda a zero">Prova il pareggio con <span id="evenRef"></span> a <strong id="breakeven"></strong></button>
+   <button type="button" id="cap" title="Usa il massimo della barra">60 $</button>
+  </div>
+ </div>
+</div>
+<p role="alert" id="warning" hidden>Indica un costo da 0 a 5.000 dollari con al massimo due decimali, senza separatori delle migliaia.</p>
+
+<div id="arcResult">
+<p class="diffLabel">Vantaggio netto del servizio <span>Scegli una riga ↓</span></p>
+<div class="arcChart" role="group" aria-label="Effetto netto del cambio di lista in dollari per 1.000 idonei. Seleziona un criterio per usarlo come lista di partenza.">
+<div class="arcHead"><b>Rispetto a</b><div class="scale" id="scale" aria-hidden="true"></div><b>Saldo · <abbr title="Intervallo di confidenza al 95%">IC 95%</abbr></b></div>
+<button id="tcategory" class="trace" type="button" title="Scegli come riferimento per il cambio di lista">
+<span>Categoria</span>
+<span class="bandarea" id="wcategory" aria-hidden="true"></span>
+<span class="estimate"><strong id="vcategory"></strong><small id="bcategory"></small></span></button>
+<button id="trecent" class="trace" type="button" title="Scegli come riferimento per il cambio di lista">
+<span>Ultimo acquisto</span>
+<span class="bandarea" id="wrecent" aria-hidden="true"></span>
+<span class="estimate"><strong id="vrecent"></strong><small id="brecent"></small></span></button>
+</div>
+<div id="interval" class="sr"><span id="ciLabel"></span><b id="bounds"></b></div>
+<p id="verdict" aria-live="polite" aria-atomic="true"></p>
+</div>
+</section>
+</article>
+<div id="robustArea">
+<button id="robust" type="button" aria-haspopup="dialog" aria-controls="robustDialog">
+<span class="ask"><svg width="20" height="19" viewBox="0 0 20 19" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M1 9.5h18M3 9.5v5M6.5 9.5v-6M10 9.5v7M13.5 9.5v-9M17 9.5v2.5"/></svg> Quanto è robusto il risultato?</span>
+<span class="openR" aria-hidden="true">↗</span>
+<span id="rTease"><span>Stima iniziale <b id="gain"></b></span><i aria-hidden="true">→</i><span>Media dei 5 blocchi <b id="afterBlocks"></b></span></span>
+<span id="sensitivity"></span></button>
+</div></div>
+<div class="footline"><span>Per confrontare altri volumi di invio, costi e commissioni, usa «Intera campagna».</span>
+<button class="forward" id="full">Intera campagna <svg viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="20" aria-hidden="true"><path d="M1 10h19M13 3l7 7-7 7"/></svg></button></div>
+</section>
+<section id="campaign" hidden aria-labelledby="titleCamp">
+<div class="controls">
+<label>Invii su 1.000 idonei<select id="q"><option>100</option><option>250</option><option selected>500</option><option>750</option><option value="1000">1.000</option></select></label>
+<label>Margine sulle vendite<select id="margin"><option value="20">20%</option><option value="30" selected>30%</option><option value="40">40%</option></select></label>
+<label>Commissione<select id="duty"><option value="0">0%</option><option value="10">10%</option><option value="20">20%</option></select></label>
+<label>Costo per email<span class="box"><input value="0" id="mail" inputmode="decimal" autocomplete="off" aria-label="Costo per email in centesimi di dollaro" aria-describedby="problem"><span>centesimi di $</span></span></label>
+<label>Costo di selezione <span class="per">per 1.000 clienti esaminati</span><span class="box"><input value="20" id="fee" inputmode="decimal" autocomplete="off" aria-label="Costo di selezione in dollari per 1.000 clienti esaminati" aria-describedby="problem"><span>$</span></span></label>
+</div>
+<p id="problem" role="alert" hidden></p>
+<div id="table">
+<h2 class="leadchart">Quale strategia rende di più? <span>Margine netto aggiuntivo a 14 giorni per 1.000 idonei</span></h2>
+<p id="nSent"></p>
+<table aria-label="Margine rispetto al mancato invio e intervalli di confidenza al 95%" aria-describedby="nSent"><thead><tr><th scope="col">Strategia</th><th scope="col">Saldo ($)</th><th scope="col" class="plothead"><span class="miniAxis" id="axis"></span></th><th scope="col"><abbr title="Intervallo di confidenza">IC</abbr> 95% ($)</th></tr></thead><tbody id="results"></tbody></table>
+<p id="campaignDecision" aria-live="polite"></p>
+<details id="morePairs"><summary>Quanto vale cambiare lista a parità di invii?</summary>
+<p id="explain" aria-live="polite" aria-atomic="true"></p>
+</details>
+</div>
+<div class="footline"><span>Solo «Categoria e data» include il costo di selezione, condiviso fra le viste. «Cambio di lista» usa sempre 500 invii gratuiti, margine del 30% e commissione nulla.</span><button class="forward" id="back">Confronta le liste <span aria-hidden="true">→</span></button></div>
+</section>
+<div class="tools"><button id="method" aria-haspopup="dialog">Dati e metodo <span aria-hidden="true">↗</span></button>
+<dialog id="dialog" aria-labelledby="infoTitle">
+<div class="topDialog"><h2 id="infoTitle">Come leggere i risultati</h2><button id="close">Chiudi <span aria-hidden="true">×</span></button></div>
+<div class="copy">
+<p id="infoContext"></p>
+<p id="infoCalculation"></p>
+<p id="calc"></p>
+<h3>Come interpretare il saldo</h3>
+<p><span id="howToRead">Il punto indica la stima e la linea mostra l’intervallo di confidenza al 95%.</span> Se l’intervallo attraversa lo zero, i dati sono compatibili sia con una perdita sia con un guadagno.</p>
+<p>Nel 2008, l’esperimento di Kevin Hillstrom ha ripartito a sorte 64.000 clienti fra tre gruppi. Le alternative erano l’email sulla collezione uomo, quella sulla collezione donna e il mancato invio. La valutazione si basa sugli acquisti di 42.667 clienti nei 14 giorni successivi. Tutti i saldi sono espressi per <b>1.000 idonei</b>, compresi gli esclusi. Margine e costi sono ipotetici.</p>
+<h3>Quali liste si confrontano</h3>
+<p>I dati non indicano come il negozio scelga di solito i destinatari. In «Cambio di lista» puoi provare due criteri di partenza a parità di messaggio e di invii.</p>
+<ul class="rules">
+<li><b>Categoria.</b> Prima chi ha acquistato sia capi da uomo sia da donna, poi chi ha comprato solo capi da uomo, infine solo capi da donna.</li>
+<li><b>Ultimo acquisto.</b> Prima i clienti che hanno acquistato più di recente, a prescindere dalla categoria.</li>
+<li><b>Categoria e data.</b> Prima chi ha acquistato in entrambe le categorie, poi chi ha acquistato in una sola. All’interno dei due gruppi ha la precedenza chi ha comprato più di recente.</li>
+</ul>
+<p>Nel grafico delle liste le fasce collegano due selezioni ipotetiche. Ogni ingresso in verde corrisponde a un’uscita tratteggiata. Tocca una fascia o la sua etichetta per isolarla. «Segui chi entra» mostra il verso del confronto. Tocca di nuovo o premi Esc per tornare all’insieme.</p>
+<h3>Il prezzo di pareggio</h3>
+<p>«Prova il pareggio» imposta il costo di selezione che assorbe il vantaggio stimato rispetto alla lista scelta. La soglia è arrotondata al centesimo. Cambiando la lista di partenza, il costo inserito resta fisso e cambia la soglia. Il pareggio stimato non garantisce di recuperare la spesa.</p>
+<p>Se la differenza tra i margini stimati è inferiore a un centesimo, il grafico indica una sostanziale parità. Calcolo gli scarti prima di arrotondare gli importi. La parità al centesimo riguarda la precisione degli importi e non dimostra l’equivalenza statistica delle strategie.</p>
+<p>Il costo del servizio è condiviso fra le due viste. Le frecce lo modificano di un dollaro, Maiusc e freccia di un centesimo. Puoi anche scrivere l’importo. «Ripristina» riporta entrambe le viste alle ipotesi iniziali.</p>
+<details id="more"><summary>Dati e metodo</summary>
+<div class="notes">
+<section><h3>L’esperimento</h3>
+<p>Nel 2008 un rivenditore ha assegnato a sorte 64.000 clienti a un’email sulla collezione uomo (M), a una sulla collezione donna (W) o a nessun invio. Tutte le strategie qui presentate usano M. Si misura l’effetto dell’assegnazione sulla spesa nei 14 giorni successivi. L’apertura dell’email non è osservata.</p>
+<p>La successiva divisione fra sviluppo (21.333 clienti) e valutazione (42.667) serve a separare la costruzione delle strategie dalla stima dei risultati. La regola per categoria e data è stata proposta dopo aver osservato i risultati. Il confronto ha quindi carattere esplorativo.</p></section>
+<section><h3>Come si risolvono le parità</h3>
+<p>Con la sola categoria si sorteggia tra i clienti dello stesso gruppo. Quando conta la data, a parità di mesi precede chi ha speso di più nell’anno. A parità di spesa si sorteggia. Per gli spareggi nelle due liste si usa lo stesso numero casuale per cliente.</p>
+<p>«Sorteggio» assegna a tutti gli idonei la stessa probabilità di entrare nella lista. «Invio a tutti» raggiunge tutti i 1.000 clienti senza acquistare il servizio.</p></section>
+<section><h3>Stime e intervalli</h3>
+<p>La stima AIPW combina le previsioni individuali con una correzione basata sugli esiti osservati e sulle probabilità di assegnazione ai gruppi. Ogni saldo è una differenza di margine stimata per 1.000 idonei, compresi gli esclusi. I costi inseriti si sottraggono a vendite invariate. Il margine ipotizzato si applica alla differenza di vendite. La commissione si calcola invece sull’intero importo delle vendite ai destinatari.</p>
+<p>Gli intervalli di confidenza approssimati al 95% riguardano i singoli confronti, senza correzione per confronti multipli. Selezionare a posteriori il saldo più favorevole può portare a sovrastimare il vantaggio. La tabella 13 del rapporto mostra come cambiano gli intervalli tenendo conto del numero di confronti effettuati. Per le liste si stima la differenza sugli stessi clienti. Sottrarre gli estremi di due intervalli separati darebbe un risultato scorretto.</p>
+<p>A parità di invii, il numero medio di sostituzioni per 1.000 idonei si ottiene moltiplicando per 500 la media delle differenze assolute fra le probabilità di inclusione nelle due liste. I conteggi mostrati sono medie arrotondate. Anche gli importi si arrotondano solo alla fine. Per questo la differenza tra due saldi visualizzati può scostarsi di un centesimo da quella riportata.</p></section>
+<section><h3>Inviare M a tutti</h3>
+<p id="standard"></p>
+<p id="thresholds"></p></section>
+<section><h3>Prima di acquistare il servizio</h3>
+<p>Con 500 invii, margine del 30% e nessuna commissione, il vantaggio della nuova lista rispetto alla categoria è di 29,61 $ prima del costo. Sui cinque blocchi della stessa campagna la stima scende a 10,70 $. In «Cambio di lista», «Quanto è robusto il risultato?» permette di verificare se il prezzo del servizio è coperto in entrambe le valutazioni.</p>
+<p>Occorre ricostruire la lista effettiva del negozio. Una nuova prova potrebbe assegnare a sorte l’invio tra i clienti per cui le liste divergono e misurare il margine netto a 60 giorni. L’esperimento di Hillstrom si ferma a 14 giorni.</p></section>
+<section><h3>Come leggere il CSV</h3>
+<p>«Cambio di lista» esporta i margini delle tre strategie rispetto al mancato invio e i due confronti diretti con il servizio. Il riferimento a zero è comune a tutte le barre. Il costo per email è zero rispetto al mancato invio. Tra liste di pari volume è indicato come comune perché si annulla. In «Intera campagna» le prime cinque righe misurano il margine rispetto al mancato invio. Seguono le differenze fra liste. Le celle vuote indicano valori non pertinenti o intervalli non riportati per lo scenario.</p></section>
+<section><h3>Fonti</h3><p>Kevin Hillstrom, <i>MineThatData E-Mail Analytics and Data Mining Challenge</i>, 2008.</p><p>Salvatore Megna, <i>Il valore economico della personalizzazione nelle campagne di email marketing</i>, §§ 4.3–4.6, 6–9, tabelle 6, 7, 9, 10, 12 e 13, figure 5 e 6. Stime AIPW e confronti appaiati da R33, conservati in R34. Per i cinque blocchi si usano anche i risultati della replica della sezione 7.2. Importi in dollari statunitensi.</p></section>
+</div>
+</details></div></dialog>
+<button id="csv"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Esporta CSV</button></div>
+<dialog id="robustDialog" aria-labelledby="robustTitle">
+<div class="topDialog"><h2 id="robustTitle">Quanto è robusto il risultato?</h2>
+<button type="button" id="rClose" autofocus aria-label="Chiudi l’approfondimento"><span>Chiudi</span> <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+<div class="rBody">
+<div class="selector"><b>Nuova lista rispetto a</b><div class="toggle" role="group" aria-label="Criterio di partenza della verifica">
+<button id="rCategory">Categoria</button><button id="rRecent">Ultimo acquisto</button></div></div>
+<p class="rTerms">500 invii gratuiti su 1.000 idonei · 14 giorni · Margine 30% · Nessuna commissione</p>
+<div class="rCost">
+<label for="rPrice">Costo di selezione</label>
+<input id="rSlider" type="range" min="0" max="60" step="0.01" value="20" aria-label="Costo di selezione in dollari per 1.000 idonei">
+<span class="box"><input id="rPrice" type="text" inputmode="decimal" autocomplete="off" value="20" aria-describedby="rError"><span>$</span></span>
+</div>
+<p id="rError" role="alert" hidden>Indica da 0 a 5.000 dollari con al massimo due decimali, oppure usa la barra.</p>
+<div id="rContent">
+<table class="rTable" aria-label="Effetto del costo per 1.000 idonei nelle due valutazioni">
+<thead><tr><th scope="col">Valutazione</th><th scope="col">Prima del costo</th><th scope="col">Saldo netto</th></tr></thead>
+<tbody><tr><th scope="row">Iniziale</th><td id="rGross"></td><td id="rInitial"></td></tr>
+<tr><th scope="row">Media dei 5 blocchi</th><td id="rAverage"></td><td id="rMean"></td></tr></tbody></table>
+<p id="rMessage" role="status"></p>
+<h3>Cinque blocchi della stessa campagna</h3>
+<p class="rExplain">La valutazione iniziale riguarda 42.667 clienti. Con i cinque blocchi ciascuno dei 64.000 clienti viene valutato una volta. Per ogni blocco di 12.800 persone, le previsioni si basano sulle altre 51.200.</p>
+<div id="rChart" role="group" aria-label="Saldi netti nei cinque blocchi e media per 1.000 idonei">
+<div class="rRow rAxis"><b>Blocco</b><div id="rScale" aria-hidden="true"></div><b>Saldo · <abbr title="Intervallo di confidenza al 95%">IC 95%</abbr></b></div>
+<div class="rRow" id="rRow1"><span>Blocco 1</span><span class="bandarea" id="rBand1" aria-hidden="true"></span><span class="estimate"><strong id="rVal1"></strong><small id="rCI1"></small></span></div>
+<div class="rRow" id="rRow2"><span>Blocco 2</span><span class="bandarea" id="rBand2" aria-hidden="true"></span><span class="estimate"><strong id="rVal2"></strong><small id="rCI2"></small></span></div>
+<div class="rRow" id="rRow3"><span>Blocco 3</span><span class="bandarea" id="rBand3" aria-hidden="true"></span><span class="estimate"><strong id="rVal3"></strong><small id="rCI3"></small></span></div>
+<div class="rRow" id="rRow4"><span>Blocco 4</span><span class="bandarea" id="rBand4" aria-hidden="true"></span><span class="estimate"><strong id="rVal4"></strong><small id="rCI4"></small></span></div>
+<div class="rRow" id="rRow5"><span>Blocco 5</span><span class="bandarea" id="rBand5" aria-hidden="true"></span><span class="estimate"><strong id="rVal5"></strong><small id="rCI5"></small></span></div>
+<div class="rRow" id="rRow6"><span>Media</span><span class="bandarea" id="rBand6" aria-hidden="true"></span><span class="estimate"><strong id="rVal6"></strong><small id="rCI6"></small></span></div>
+</div>
+<p class="rExplain" id="rExplain"></p>
+<p class="rLimits"><b>La verifica è interna alla stessa campagna.</b> La validazione esterna richiede dati indipendenti. Gli intervalli al 95% sono disponibili solo per i singoli blocchi.</p>
+<p class="rSource" id="rSource"></p>
+</div></div></dialog>
+<div id="live" class="sr" role="status" aria-atomic="true"></div>
+</main>
+<footer><span>Hillstrom, 2008 · 64.000 clienti</span><span>Stime esplorative a 14 giorni · Dollari USA</span></footer>
+<script>
+@@GEOMETRIA@@
+</script>
+<script>
+'use strict';
+const data=@@DATI@@;
+const folds=@@BLOCCHI@@;
+@@JS@@
+</script>
+</body></html>

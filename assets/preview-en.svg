@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="394" viewBox="0 0 800 394" role="img" aria-labelledby="title description">
+<title id="title">Change in margin with the $20 service</title><desc id="description">Per 1,000 eligible customers · Paired 95% confidence intervals. vs. product category +$9.61 (−$41.47, +$60.70) · vs. most recent purchase −$5.84 (−$32.81, +$21.14)</desc>
+<rect width="800" height="394" fill="white"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="24" y="39" text-anchor="start" fill="#162e28" font-size="32" font-weight="700">Change in margin with the $20 service</text>
+<text x="24" y="73" text-anchor="start" fill="#374e5c" font-size="24" font-weight="400">Per 1,000 eligible customers · Paired 95% confidence intervals</text>
+<path d="M24 91L776 91" stroke="#b9d1c7" stroke-width="1.5"/>
+<text x="24" y="132" text-anchor="start" fill="#162e28" font-size="28" font-weight="400">vs. product category</text>
+<text x="776" y="132" text-anchor="end" fill="#247658" font-size="32" font-weight="700">+$9.61</text>
+<path d="M24 172L776 172" stroke="#dbe6e1" stroke-width="2"/>
+<path d="M339.5 147L339.5 195" stroke="#374e5c" stroke-width="2.5"/>
+<text x="339.5" y="222" text-anchor="middle" fill="#374e5c" font-size="22" font-weight="400">$0</text>
+<path d="M117.64 172L664.25 172" stroke="#247658" stroke-width="6"/>
+<path d="M117.64 160L117.64 184" stroke="#247658" stroke-width="4"/>
+<text x="117.64" y="222" text-anchor="middle" fill="#374e5c" font-size="24" font-weight="400">−$41.47</text>
+<path d="M664.25 160L664.25 184" stroke="#247658" stroke-width="4"/>
+<text x="664.25" y="222" text-anchor="middle" fill="#374e5c" font-size="24" font-weight="400">+$60.70</text>
+<circle cx="390.91" cy="172" r="12" fill="#247658" stroke="white" stroke-width="3"/>
+<text x="24" y="270" text-anchor="start" fill="#162e28" font-size="28" font-weight="400">vs. most recent purchase</text>
+<text x="776" y="270" text-anchor="end" fill="#247658" font-size="32" font-weight="700">−$5.84</text>
+<path d="M24 310L776 310" stroke="#dbe6e1" stroke-width="2"/>
+<path d="M339.5 285L339.5 333" stroke="#374e5c" stroke-width="2.5"/>
+<text x="339.5" y="360" text-anchor="middle" fill="#374e5c" font-size="22" font-weight="400">$0</text>
+<path d="M163.97 310L452.6 310" stroke="#247658" stroke-width="6"/>
+<path d="M163.97 298L163.97 322" stroke="#247658" stroke-width="4"/>
+<text x="163.97" y="360" text-anchor="middle" fill="#374e5c" font-size="24" font-weight="400">−$32.81</text>
+<path d="M452.6 298L452.6 322" stroke="#247658" stroke-width="4"/>
+<text x="452.6" y="360" text-anchor="middle" fill="#374e5c" font-size="24" font-weight="400">+$21.14</text>
+<circle cx="308.26" cy="310" r="12" fill="#247658" stroke="white" stroke-width="3"/>
+</g></svg>

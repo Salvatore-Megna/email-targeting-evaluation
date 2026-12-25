@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Salvatore Megna">
+<meta name="description" content="Is it worth paying to choose who gets your email? Compare targeting strategies using aggregate results from Hillstrom’s randomized experiment.">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Is it worth paying to choose who gets your email? | Salvatore Megna</title>
+<style>
+@@FONT@@
+@@CSS@@
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24"><path d="M1 2H31V22H1Z" fill="#374e5c"/><path d="M1 2 16 14 31 2M1 22l12-10m6 0 12 10" fill="none" stroke="#fff" stroke-width="1.65"/></svg> <b>Email marketing</b><span>Salvatore Megna</span></div>
+<nav aria-label="Analysis"><button id="lists" aria-pressed="true" aria-controls="comparison">Audience selection</button><button id="total" aria-pressed="false" aria-controls="campaign">Campaign economics</button></nav>
+<div class="extra"><button id="reset" title="Reset all assumptions" aria-label="Reset all assumptions"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 10A8.3 8.3 0 1 1 5 17M3.3 4v6H10"/></svg><span>Reset</span></button>
+<button id="info" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 10v7m0-11v2"/></svg>About</button></div>
+</header>
+<main>
+<noscript>Open this file in a browser with JavaScript enabled.</noscript>
+<div class="mast"><div id="titles"><div id="listIntro">
+<div class="experiment">Randomized experiment with 64,000 customers<span>Exploratory list comparison</span></div>
+<h1 id="titleList">Is it worth paying to choose <em>who gets your email?</em></h1>
+<p class="intro">A retailer can email <b>500 of its 1,000 customers</b>. A targeting service ranks them by product category and time since their last purchase. How much is that service worth?</p></div>
+<div id="allIntro" hidden><h1 id="titleCamp">What’s the campaign’s <em>net impact?</em></h1>
+<p class="intro">Adjust the number of emails and the costs to compare five strategies against <b>sending no email</b>. Commission applies to all sales to recipients, including purchases they would have made anyway.</p>
+</div></div>
+<div class="art">@@ART@@</div></div>
+<section id="comparison" aria-labelledby="titleList">
+<div class="columns">
+<figure>
+<h2 class="question">Who’s on the new list?</h2>
+<div class="selector"><b>Baseline list</b><div class="toggle" role="group" aria-label="Baseline selection strategy"><button id="category" aria-pressed="true">Category</button><button id="recent" aria-pressed="false">Recency</button></div></div>
+<dl class="rulePair">
+<div><dt id="ruleName">Category</dt><dd id="ruleText"></dd></div>
+<div><dt>Category + recency</dt><dd>Customers who bought from both categories rank ahead of single-category buyers. Within each group, the most recent buyers come first.</dd></div>
+</dl>
+<div class="flowline"><div>Of the 500 recipients, <b id="remain"></b> stay on the list and <strong id="changes"></strong> are replaced.</div>
+<button id="watch" type="button" aria-label="Follow customers added to the new list" aria-controls="flow" aria-pressed="false"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none"><path id="playIcon" d="M3 1L14 8 3 15Z" fill="currentColor"/></svg><span>See who joins</span></button></div>
+<div class="flowtitle"><span id="start"></span><svg height="15" viewBox="0 0 54 15" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M0 7h51m-6-6 7 6-7 6"/></svg><span>Category + recency</span></div>
+<svg id="flow" aria-label="How customers move between lists" role="group" aria-describedby="reading"></svg>
+<figcaption id="reading" aria-live="polite"></figcaption>
+<button id="toCost" aria-controls="pricePanel">Back to the selection fee <span aria-hidden="true">↑</span></button>
+</figure>
+<article id="pricePanel" aria-label="Campaign returns and the value of the selection service">
+<section class="firstDecision" aria-labelledby="yieldQ">
+<h2 class="question" id="yieldQ">How much margin does the campaign add?</h2>
+<p class="unitLine">Estimated 14-day net gain per 1,000 customers vs. sending no email.</p>
+<div id="barGroup">
+<div id="yieldBars" role="group" aria-labelledby="yieldQ" aria-describedby="barNote">
+<div class="strategy" id="strategy-none">
+<span>No email</span><span class="measure" aria-hidden="true"><i></i><em>Baseline</em></span>
+<strong id="barValue-none"></strong></div>
+<div class="strategy" id="strategy-category">
+<span>Category</span><span class="measure" aria-hidden="true"><i></i></span>
+<strong id="barValue-category"></strong><span class="barCI" hidden><span>95% CI</span><span id="barCI-category"></span></span></div>
+<div class="strategy" id="strategy-recent">
+<span>Recency</span><span class="measure" aria-hidden="true"><i></i></span>
+<strong id="barValue-recent"></strong><span class="barCI" hidden><span>95% CI</span><span id="barCI-recent"></span></span></div>
+<div class="strategy" id="strategy-dual_recent">
+<span>Category + recency</span><span class="measure" aria-hidden="true"><i></i></span>
+<strong id="barValue-dual_recent"></strong><span class="barCI" hidden><span>95% CI</span><span id="barCI-dual_recent"></span></span></div>
+</div>
+<div class="barfoot"><span id="barWinner"></span>
+<button id="toggleCI" type="button" aria-expanded="false" aria-controls="yieldBars"><span>95% intervals</span><svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true"><path stroke="currentColor" fill="none" stroke-width="1.6" d="M1 1L6 6L11 1"/></svg></button></div>
+</div>
+<p id="barNote">30% margin, no commission and no sending costs.</p>
+</section>
+<section class="secondDecision" aria-labelledby="marginQ">
+<h2 class="question" id="marginQ">Is it worth paying to switch lists?</h2>
+<div class="cost">
+ <div class="sticker"><label for="price">Fee to select 500 of 1,000 customers <span>Applies only to Category + recency.</span></label><span id="dragHint" class="sr">Drag the slider or enter the total fee in dollars.</span></div>
+ <span class="box"><span>$</span><input type="text" inputmode="decimal" autocomplete="off" id="price" value="20" aria-describedby="warning" aria-label="Fee in dollars to select 500 of 1,000 customers"></span>
+ <div class="slide">
+  <div class="rail" id="rail">
+   <div class="fill" aria-hidden="true"></div>
+   <div class="groove" aria-hidden="true"><div class="knob"><svg viewBox="0 0 42 28" width="42" height="28"><path d="M13 9L8 14l5 5m16-10 5 5-5 5" stroke="white" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 7v14M23 7v14" stroke="white" stroke-width="1.6" opacity=".8"/></svg></div></div>
+   <input id="slider" type="range" min="0" max="60" step="0.01" value="20" aria-label="Fee in dollars to select 500 of 1,000 customers" aria-describedby="dragHint" aria-controls="arcResult barGroup">
+  </div>
+  <div class="endsCost">
+   <button id="free" title="Set the selection fee to zero" aria-label="Set the selection fee to zero">$0</button>
+   <button type="button" id="even" title="Set the fee so that the estimated net gain rounds to zero">Break even vs. <span id="evenRef"></span> at <strong id="breakeven"></strong></button>
+   <button type="button" id="cap" title="Set the fee to the maximum on the slider">$60</button>
+  </div>
+ </div>
+</div>
+<p role="alert" id="warning" hidden>Enter a fee from $0 to $5,000. Use up to two decimal places and no thousands separators.</p>
+
+<div id="arcResult">
+<p class="diffLabel">Net gain from the service <span>Select a row ↓</span></p>
+<div class="arcChart" role="group" aria-label="Net gain from switching lists in dollars per 1,000 eligible customers. Select a row to set the baseline.">
+<div class="arcHead"><b>Baseline list</b><div class="scale" id="scale" aria-hidden="true"></div><b>Net gain · <abbr title="95% confidence interval">95% CI</abbr></b></div>
+<button id="tcategory" class="trace" type="button" title="Use this list as the baseline">
+<span>Category</span>
+<span class="bandarea" id="wcategory" aria-hidden="true"></span>
+<span class="estimate"><strong id="vcategory"></strong><small id="bcategory"></small></span></button>
+<button id="trecent" class="trace" type="button" title="Use this list as the baseline">
+<span>Recency</span>
+<span class="bandarea" id="wrecent" aria-hidden="true"></span>
+<span class="estimate"><strong id="vrecent"></strong><small id="brecent"></small></span></button>
+</div>
+<div id="interval" class="sr"><span id="ciLabel"></span><b id="bounds"></b></div>
+<p id="verdict" aria-live="polite" aria-atomic="true"></p>
+</div>
+</section>
+</article>
+<div id="robustArea">
+<button id="robust" type="button" aria-haspopup="dialog" aria-controls="robustDialog">
+<span class="ask"><svg width="20" height="19" viewBox="0 0 20 19" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M1 9.5h18M3 9.5v5M6.5 9.5v-6M10 9.5v7M13.5 9.5v-9M17 9.5v2.5"/></svg> How reliable is this result?</span>
+<span class="openR" aria-hidden="true">↗</span>
+<span id="rTease"><span>Initial estimate <b id="gain"></b></span><i aria-hidden="true">→</i><span>Five-fold average <b id="afterBlocks"></b></span></span>
+<span id="sensitivity"></span></button>
+</div></div>
+<div class="footline"><span>Use the campaign view to explore other send volumes, costs and commissions.</span>
+<button class="forward" id="full">Campaign economics <svg viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.8" width="22" height="20" aria-hidden="true"><path d="M1 10h19M13 3l7 7-7 7"/></svg></button></div>
+</section>
+<section id="campaign" hidden aria-labelledby="titleCamp">
+<div class="controls">
+<label>Emails per 1,000 eligible customers<select id="q"><option>100</option><option>250</option><option selected>500</option><option>750</option><option value="1000">1,000</option></select></label>
+<label>Margin on sales<select id="margin"><option value="20">20%</option><option value="30" selected>30%</option><option value="40">40%</option></select></label>
+<label>Commission<select id="duty"><option value="0">0%</option><option value="10">10%</option><option value="20">20%</option></select></label>
+<label>Cost per email<span class="box"><input value="0" id="mail" inputmode="decimal" autocomplete="off" aria-label="Cost per email in US cents" aria-describedby="problem"><span>cents</span></span></label>
+<label>Selection fee <span class="per">per 1,000 customers assessed</span><span class="box"><span>$</span><input value="20" id="fee" inputmode="decimal" autocomplete="off" aria-label="Selection fee in dollars per 1,000 customers assessed" aria-describedby="problem"></span></label>
+</div>
+<p id="problem" role="alert" hidden></p>
+<div id="table">
+<h2 class="leadchart">Which strategy adds the most margin? <span>Net incremental margin over 14 days per 1,000 eligible customers</span></h2>
+<p id="nSent"></p>
+<table aria-label="Incremental margin relative to sending no email and 95% confidence intervals" aria-describedby="nSent"><thead><tr><th scope="col">Strategy</th><th scope="col">Net gain ($)</th><th scope="col" class="plothead"><span class="miniAxis" id="axis"></span></th><th scope="col"><abbr title="95% confidence interval">95% CI</abbr> ($)</th></tr></thead><tbody id="results"></tbody></table>
+<p id="campaignDecision" aria-live="polite"></p>
+<details id="morePairs"><summary>How much does switching lists add at the same send volume?</summary>
+<p id="explain" aria-live="polite" aria-atomic="true"></p>
+</details>
+</div>
+<div class="footline"><span>The same fee applies to Category + recency in both views. Audience selection always assumes 500 emails, a 30% margin, no sending costs and no commission.</span><button class="forward" id="back">Compare lists <span aria-hidden="true">→</span></button></div>
+</section>
+<div class="tools"><button id="method" aria-haspopup="dialog">Data and methods <span aria-hidden="true">↗</span></button>
+<dialog id="dialog" aria-labelledby="infoTitle">
+<div class="topDialog"><h2 id="infoTitle">How to read the results</h2><button id="close">Close <span aria-hidden="true">×</span></button></div>
+<div class="copy">
+<p id="infoContext"></p>
+<p id="infoCalculation"></p>
+<p id="calc"></p>
+<h3>What the net gain means</h3>
+<p><span id="howToRead">The marker shows the estimate. The line shows the 95% confidence interval.</span> If the interval crosses zero, the data are consistent with both a gain and a loss.</p>
+<p>In 2008, Kevin Hillstrom’s experiment randomly assigned 64,000 customers to a menswear email, a womenswear email or no email. The initial evaluation tracks purchases by 42,667 customers over the next 14 days. All estimates are per <b>1,000 eligible customers</b>, including those left off the list. The margin rate and costs are assumptions.</p>
+<h3>How the lists differ</h3>
+<p>The data do not show how the retailer usually selects recipients. In Audience selection, you can try two baseline strategies while keeping the message and number of emails the same.</p>
+<ul class="rules">
+<li><b>Category.</b> Customers who bought both menswear and womenswear come first, followed by menswear-only buyers and then womenswear-only buyers.</li>
+<li><b>Recency.</b> Customers who bought most recently come first, regardless of category.</li>
+<li><b>Category + recency.</b> Customers who bought from both categories take priority over those who bought from just one. Within each group, the most recent buyers come first.</li>
+</ul>
+<p>The bands in the diagram connect two hypothetical lists. For every customer added in green, one leaves along the striped band. Select a band or its label to highlight it. Choose “See who joins” to follow new recipients onto the list. Select it again or press Esc to see all four groups.</p>
+<h3>The break-even fee</h3>
+<p>“Break even” sets the fee to the estimated gain over the selected baseline, rounded to the nearest cent. Switching the baseline updates that threshold but leaves the fee you entered unchanged. The actual gain may fall short of the fee.</p>
+<p>The chart treats estimated margins less than a cent apart as a near tie. Differences are calculated before rounding. A near tie reflects the precision of the displayed amounts and does not establish statistical equivalence.</p>
+<p>The two views share the same selection fee. Use the arrow keys to change it by $1 or hold Shift and press an arrow key to change it by one cent. You can also type the fee. Reset restores the initial assumptions in both views.</p>
+<details id="more"><summary>Data and methods</summary>
+<div class="notes">
+<section><h3>The experiment</h3>
+<p>In 2008, the retailer randomly assigned 64,000 customers to one of three groups. One group was assigned a menswear email (M), another a womenswear email (W) and the third no email. All five sending strategies use M. The analysis estimates the effect of assignment on spending over the following 14 days. The data do not record whether recipients opened the email.</p>
+<p>A separate split reserved 21,333 customers for strategy development and 42,667 for evaluation. The idea of combining category and recency came after the initial results were available, so the comparison is exploratory.</p></section>
+<section><h3>How ties are resolved</h3>
+<p>The Category strategy breaks ties randomly within each group. When a strategy uses recency, customers whose last purchases were the same number of months ago are ranked by spending over the previous year, highest first. Any remaining ties are broken at random. Both lists use the same random number for each customer.</p>
+<p>Random selection gives every eligible customer an equal chance of being selected. With Email everyone, all 1,000 customers receive the email and the retailer pays no selection fee.</p></section>
+<section><h3>Estimates and confidence intervals</h3>
+<p>The augmented inverse probability weighting (AIPW) estimator combines customer-level predictions with a correction based on observed outcomes and the probability of assignment to each group. Each estimate measures a difference in margin per 1,000 eligible customers, including those left off the list. The calculations hold sales constant as costs vary. The assumed margin rate applies to incremental sales. Commission applies to all sales to recipients.</p>
+<p>The approximate 95% confidence intervals apply to individual comparisons, with no adjustment for multiple comparisons. Picking the highest estimate after seeing the results can overstate the gain. Table 13 in the report shows how the intervals change after adjustment. The comparisons between lists use paired differences for the same customers. Subtracting the endpoints of separate confidence intervals would give an incorrect interval.</p>
+<p>For each customer, take the absolute difference between their chances of appearing on each list. When the lists are the same size, multiplying the average of these differences by 500 gives the expected number of replacements per 1,000 eligible customers. The counts shown are rounded averages. All calculations use unrounded amounts, so subtracting two displayed margins can give a result that differs by one cent from the reported gain.</p></section>
+<section><h3>Sending the menswear email to everyone</h3>
+<p id="standard"></p>
+<p id="thresholds"></p></section>
+<section><h3>Before paying for the service</h3>
+<p>With 500 emails, a 30% margin and no commission, the estimated gain over Category is $29.61 per 1,000 eligible customers before the fee. The estimate falls to $10.70 when averaged across five folds of the same campaign. In Audience selection, open “How reliable is this result?” to see whether the gain covers the fee in both evaluations.</p>
+<p>The first step is to reconstruct the retailer’s actual mailing list. A new experiment could randomly assign customers who appear on only one of the two lists to receive the email or no email, then measure net margin over 60 days. Hillstrom’s experiment covers just 14 days.</p></section>
+<section><h3>Reading the CSV</h3>
+<p>Audience selection exports three estimates against a common no-email baseline of $0, followed by two direct comparisons with the service. In the first three rows the cost per email is zero. For lists of equal size, “same” means sending costs cancel out. In Campaign economics, the first five rows compare each strategy with sending no email. The remaining rows compare lists. Blank cells indicate that a value does not apply or that no interval is available for that scenario.</p></section>
+<section><h3>Sources</h3><p>Kevin Hillstrom, <i>MineThatData E-Mail Analytics and Data Mining Challenge</i>, 2008.</p><p>Salvatore Megna, <i>The Economic Value of Personalization in Email Marketing Campaigns</i> (report in Italian), sections 4.3–4.6 and 6–9, Tables 6, 7, 9, 10, 12 and 13, and Figures 5 and 6. The AIPW estimates and paired comparisons come from R33, archived in R34. The five-fold analysis also draws on the replication of Section 7.2. All amounts are in US dollars.</p></section>
+</div>
+</details></div></dialog>
+<button id="csv"><svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Export CSV</button></div>
+<dialog id="robustDialog" aria-labelledby="robustTitle">
+<div class="topDialog"><h2 id="robustTitle">How reliable is this result?</h2>
+<button type="button" id="rClose" autofocus aria-label="Close the reliability check"><span>Close</span> <svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+<div class="rBody">
+<div class="selector"><b>Compare the new list with</b><div class="toggle" role="group" aria-label="Baseline for the reliability check">
+<button id="rCategory">Category</button><button id="rRecent">Recency</button></div></div>
+<p class="rTerms">500 emails per 1,000 eligible customers · 14 days · 30% margin · No sending costs or commission</p>
+<div class="rCost">
+<label for="rPrice">Selection fee</label>
+<input id="rSlider" type="range" min="0" max="60" step="0.01" value="20" aria-label="Selection fee in dollars per 1,000 eligible customers">
+<span class="box"><span>$</span><input id="rPrice" type="text" inputmode="decimal" autocomplete="off" value="20" aria-describedby="rError"></span>
+</div>
+<p id="rError" role="alert" hidden>Enter a fee from $0 to $5,000 with up to two decimal places, or use the slider.</p>
+<div id="rContent">
+<table class="rTable" aria-label="Impact of the fee per 1,000 eligible customers in both evaluations">
+<thead><tr><th scope="col">Evaluation</th><th scope="col">Before fee</th><th scope="col">Net gain</th></tr></thead>
+<tbody><tr><th scope="row">Initial</th><td id="rGross"></td><td id="rInitial"></td></tr>
+<tr><th scope="row">Five-fold average</th><td id="rAverage"></td><td id="rMean"></td></tr></tbody></table>
+<p id="rMessage" role="status"></p>
+<h3>Five folds of the same campaign</h3>
+<p class="rExplain">The initial evaluation covered 42,667 customers. In the five-fold analysis, each of the 64,000 customers is evaluated once. Predictions for each group of 12,800 customers use data from the other 51,200.</p>
+<div id="rChart" role="group" aria-label="Net gain in each of the five folds and the average per 1,000 eligible customers">
+<div class="rRow rAxis"><b>Fold</b><div id="rScale" aria-hidden="true"></div><b>Net gain · <abbr title="95% confidence interval">95% CI</abbr></b></div>
+<div class="rRow" id="rRow1"><span>Fold 1</span><span class="bandarea" id="rBand1" aria-hidden="true"></span><span class="estimate"><strong id="rVal1"></strong><small id="rCI1"></small></span></div>
+<div class="rRow" id="rRow2"><span>Fold 2</span><span class="bandarea" id="rBand2" aria-hidden="true"></span><span class="estimate"><strong id="rVal2"></strong><small id="rCI2"></small></span></div>
+<div class="rRow" id="rRow3"><span>Fold 3</span><span class="bandarea" id="rBand3" aria-hidden="true"></span><span class="estimate"><strong id="rVal3"></strong><small id="rCI3"></small></span></div>
+<div class="rRow" id="rRow4"><span>Fold 4</span><span class="bandarea" id="rBand4" aria-hidden="true"></span><span class="estimate"><strong id="rVal4"></strong><small id="rCI4"></small></span></div>
+<div class="rRow" id="rRow5"><span>Fold 5</span><span class="bandarea" id="rBand5" aria-hidden="true"></span><span class="estimate"><strong id="rVal5"></strong><small id="rCI5"></small></span></div>
+<div class="rRow" id="rRow6"><span>Average</span><span class="bandarea" id="rBand6" aria-hidden="true"></span><span class="estimate"><strong id="rVal6"></strong><small id="rCI6"></small></span></div>
+</div>
+<p class="rExplain" id="rExplain"></p>
+<p class="rLimits"><b>This is an internal check on the same campaign.</b> External validation requires independent data. The 95% confidence intervals are available only for individual folds.</p>
+<p class="rSource" id="rSource"></p>
+</div></div></dialog>
+<div id="live" class="sr" role="status" aria-atomic="true"></div>
+</main>
+<footer><span>Hillstrom, 2008 · 64,000 customers</span><span>Exploratory 14-day estimates · USD</span></footer>
+<script>
+@@GEOMETRIA@@
+</script>
+<script>
+'use strict';
+const data=@@DATI@@;
+const folds=@@BLOCCHI@@;
+@@JS@@
+</script>
+</body></html>

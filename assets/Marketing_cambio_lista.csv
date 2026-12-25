@@ -1,0 +1,6 @@
+﻿Strategia;Riferimento;Invii su 1000;Margine %;Commissione %;Centesimi per email;Selezione USD per 1000 clienti esaminati;Saldo USD per 1000;IC 95% inferiore;IC 95% superiore;Sostituzioni circa;Orizzonte giorni;Metodo
+Categoria;Nessun invio;500;30;0;0,00;0,00;128,19;45,21;211,16;;14;AIPW
+Ultimo acquisto;Nessun invio;500;30;0;0,00;0,00;143,63;60,71;226,56;;14;AIPW
+Categoria e data;Nessun invio;500;30;0;0,00;20,00;137,80;51,08;224,52;;14;AIPW
+Categoria e data;Categoria;500;30;0;comune;20,00;9,61;-41,47;60,70;223;14;AIPW
+Categoria e data;Ultimo acquisto;500;30;0;comune;20,00;-5,84;-32,81;21,14;37;14;AIPW

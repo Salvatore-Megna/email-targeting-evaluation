@@ -4,7 +4,7 @@
 
 La prova decisiva per il negozio è a parità di messaggio e di volume. Se la nuova lista e quella abituale raggiungono lo stesso cliente, il suo contributo si annulla nel confronto. Calcolare prima la differenza per ogni idoneo consente di misurare anche l’incertezza del cambio di lista.
 
-Questo codice riproduce le stime che alimentano le dashboard, la verifica sui cinque blocchi e la sensibilità a 30 ripartizioni. Il [rapporto italiano](../reports/Marketing_Megna_IT.pdf) approfondisce anche altri metodi, la selezione fra modelli e il dimensionamento di un nuovo esperimento. Queste ulteriori analisi non rientrano nella replica.
+Questo codice riproduce le stime che alimentano le dashboard, la verifica sui cinque blocchi e la sensibilità a 30 ripartizioni. Il [rapporto italiano](../reports/email-targeting-evaluation-report-it.pdf) approfondisce anche altri metodi, la selezione fra modelli e il dimensionamento di un nuovo esperimento. Queste ulteriori analisi non rientrano nella replica.
 
 ## Prove senza i dati individuali
 

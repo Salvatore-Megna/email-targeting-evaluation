@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="370" viewBox="0 0 960 370" xml:lang="it" role="img" aria-labelledby="title desc">
+<title id="title">Il servizio cambia poco la lista per data di acquisto</title><desc id="desc">Categoria, circa 277 confermati e 223 sostituiti. Per coprire il costo servono 9 centesimi interi in più per sostituzione. Ultimo acquisto, circa 463 confermati e 37 sostituiti. Per coprire il costo servono 55 centesimi interi in più per sostituzione.</desc>
+<rect width="960" height="370" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<text x="24" y="43" text-anchor="start" font-size="30" font-weight="700" fill="#172634">Il servizio cambia poco la lista per data di acquisto</text>
+<text x="24" y="78" text-anchor="start" font-size="20" font-weight="400" fill="#506374">20 $ per selezionare 500 clienti su 1.000 per categoria e data dell’ultimo acquisto.</text>
+<text x="24" y="146" text-anchor="start" font-size="20" font-weight="700" fill="#172634">Lista di partenza</text>
+<rect x="226" y="130" width="18" height="18" fill="#d1e6db"/>
+<text x="253" y="146" text-anchor="start" font-size="20" font-weight="700" fill="#172634">Confermati</text>
+<rect x="422" y="130" width="18" height="18" fill="#146747"/>
+<text x="449" y="146" text-anchor="start" font-size="20" font-weight="700" fill="#172634">Sostituiti</text>
+<text x="936" y="121" text-anchor="end" font-size="20" font-weight="700" fill="#172634">Margine richiesto</text>
+<text x="936" y="146" text-anchor="end" font-size="20" font-weight="700" fill="#172634">per sostituzione</text>
+<path d="M24 161H936" stroke="#cfdbd6"/>
+<text x="24" y="211" text-anchor="start" font-size="20" font-weight="400" fill="#172634">Categoria</text>
+<rect x="226" y="182" width="277" height="44" fill="#d1e6db"/>
+<rect x="503" y="182" width="223" height="44" fill="#146747"/>
+<text x="364.5" y="211" text-anchor="middle" font-size="21" font-weight="700" fill="#172634">277</text>
+<text x="614.5" y="211" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">223</text>
+<text x="936" y="213" text-anchor="end" font-size="26" font-weight="700" fill="#146747">9 ¢</text>
+<text x="24" y="286" text-anchor="start" font-size="20" font-weight="400" fill="#172634">Ultimo acquisto</text>
+<rect x="226" y="257" width="463" height="44" fill="#d1e6db"/>
+<rect x="689" y="257" width="37" height="44" fill="#146747"/>
+<text x="457.5" y="286" text-anchor="middle" font-size="21" font-weight="700" fill="#172634">463</text>
+<text x="707.5" y="286" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">37</text>
+<text x="936" y="288" text-anchor="end" font-size="26" font-weight="700" fill="#146747">55 ¢</text>
+<text x="24" y="349" text-anchor="start" font-size="18" font-weight="400" fill="#506374">Conteggi stimati. Per coprire i 20 $ divido 2.000 centesimi per le sostituzioni e arrotondo per eccesso.</text>
+</g>
+</svg>

@@ -1,10 +1,10 @@
 # From estimated margin to a purchasing decision
 
-[Project](../README.en.md) · [Italiano](README.md) · [Replication from customer records](../research/README.en.md)
+[Project](../README.md) · [Italiano](README.md) · [Replication from customer records](../research/README.en.md)
 
 ## Check the calculation
 
-Page 27 of the [Italian report](../reports/Marketing_Megna_IT.pdf) considers a switch to a list ranked by purchase category and recency. A fee of 2 cents per customer assessed costs &#36;20 because the retailer screens all 1,000 customers to select 500 recipients. Equal sending costs cancel out when comparing lists. The comparison with sending no email assumes zero delivery cost.
+Page 27 of the [English report](../reports/email-targeting-evaluation-report-en.pdf) considers a switch to a list ranked by purchase category and recency. A fee of 2 cents per customer assessed costs &#36;20 because the retailer screens all 1,000 customers to select 500 recipients. Equal sending costs cancel out when comparing lists. The comparison with sending no email assumes zero delivery cost.
 
 | Proposed list vs. | Before the fee | After the fee | 95% interval after the fee |
 |---|---:|---:|---:|

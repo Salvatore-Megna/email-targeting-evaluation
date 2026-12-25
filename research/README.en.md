@@ -1,10 +1,10 @@
 # Reproducing the mailing list comparison
 
-[Italiano](README.md) · [Project](../README.en.md)
+[Italiano](README.md) · [Project](../README.md)
 
 To isolate the value of targeting, keep the email and the number of sends fixed. Customers selected by both lists contribute nothing to the difference. Comparing the lists customer by customer also gives a standard error for the gain from switching.
 
-This code covers the dashboard estimates, the five-fold check and the sensitivity analysis across 30 splits. The [Italian report](../reports/Marketing_Megna_IT.pdf) also examines other methods, model selection and sample size planning for a new experiment. Those analyses are outside the scope of this replication.
+This code covers the dashboard estimates, the five-fold check and the sensitivity analysis across 30 splits. The [English report](../reports/email-targeting-evaluation-report-en.pdf) also examines other methods, model selection and sample size planning for a new experiment. Those analyses are outside the scope of this replication.
 
 ## Run checks without customer records
 

@@ -12,8 +12,8 @@ INPUTS = {
     "blocchi.json": "04af992c8bba127e28bd4ef72d32e479a942301181d5c34e9d448c3acb563db4",
 }
 OUTPUTS = {
-    "it": "c4e2344d238fe04fff85de78798df2bbced5e52b7fe97236a0503860e2858607",
-    "en": "b5f8e7e436b15b7107e1f30ba40078e51f1a770be6d88730a5ea5aa22976c350",
+    "it": "6833cf3fe9e87151af0f6e97e0aaf1904fbe2006186ca7cbcf4bb519c5c6cb96",
+    "en": "eecaaf6b0681526acc311433eb4bded7e6dbb93e6bb0a25fa7b82f7702c9d635",
 }
 
 

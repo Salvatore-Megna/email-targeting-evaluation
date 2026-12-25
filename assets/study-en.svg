@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="370" viewBox="0 0 960 370" xml:lang="en" role="img" aria-labelledby="title desc">
+<title id="title">The service keeps most names on the recency list</title><desc id="desc">Product category, about 277 retained and 223 replaced. Covering the fee takes 9 whole cents of extra margin per replacement. Last purchase, about 463 retained and 37 replaced. Covering the fee takes 55 whole cents of extra margin per replacement.</desc>
+<rect width="960" height="370" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, Liberation Sans, sans-serif">
+<text x="24" y="43" text-anchor="start" font-size="30" font-weight="700" fill="#172634">The service keeps most names on the recency list</text>
+<text x="24" y="78" text-anchor="start" font-size="20" font-weight="400" fill="#506374">$20 to screen 1,000 customers and select 500 by product category and purchase recency.</text>
+<text x="24" y="146" text-anchor="start" font-size="20" font-weight="700" fill="#172634">Starting list</text>
+<rect x="226" y="130" width="18" height="18" fill="#d1e6db"/>
+<text x="253" y="146" text-anchor="start" font-size="20" font-weight="700" fill="#172634">Retained</text>
+<rect x="422" y="130" width="18" height="18" fill="#146747"/>
+<text x="449" y="146" text-anchor="start" font-size="20" font-weight="700" fill="#172634">Replaced</text>
+<text x="936" y="121" text-anchor="end" font-size="20" font-weight="700" fill="#172634">Required margin</text>
+<text x="936" y="146" text-anchor="end" font-size="20" font-weight="700" fill="#172634">per replacement</text>
+<path d="M24 161H936" stroke="#cfdbd6"/>
+<text x="24" y="211" text-anchor="start" font-size="20" font-weight="400" fill="#172634">Product category</text>
+<rect x="226" y="182" width="277" height="44" fill="#d1e6db"/>
+<rect x="503" y="182" width="223" height="44" fill="#146747"/>
+<text x="364.5" y="211" text-anchor="middle" font-size="21" font-weight="700" fill="#172634">277</text>
+<text x="614.5" y="211" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">223</text>
+<text x="936" y="213" text-anchor="end" font-size="26" font-weight="700" fill="#146747">9¢</text>
+<text x="24" y="286" text-anchor="start" font-size="20" font-weight="400" fill="#172634">Last purchase</text>
+<rect x="226" y="257" width="463" height="44" fill="#d1e6db"/>
+<rect x="689" y="257" width="37" height="44" fill="#146747"/>
+<text x="457.5" y="286" text-anchor="middle" font-size="21" font-weight="700" fill="#172634">463</text>
+<text x="707.5" y="286" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">37</text>
+<text x="936" y="288" text-anchor="end" font-size="26" font-weight="700" fill="#146747">55¢</text>
+<text x="24" y="349" text-anchor="start" font-size="18" font-weight="400" fill="#506374">Estimated counts. To cover $20, divide 2,000 cents by replacements and round up to whole cents.</text>
+</g>
+</svg>

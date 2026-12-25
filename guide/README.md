@@ -4,7 +4,7 @@
 
 ## Un controllo con la calcolatrice
 
-Il [rapporto](../reports/Marketing_Megna_IT.pdf) valuta a pagina 27 il passaggio a una lista costruita per categoria e data dell’ultimo acquisto. L’offerta costa 2 centesimi per ogni cliente esaminato. Si esaminano 1.000 clienti per inviare 500 email, quindi si spendono 20 dollari. I costi comuni alle due liste si annullano nel confronto. Per il confronto con nessun invio, il costo per email è posto a zero.
+Il [rapporto](../reports/email-targeting-evaluation-report-it.pdf) valuta a pagina 27 il passaggio a una lista costruita per categoria e data dell’ultimo acquisto. L’offerta costa 2 centesimi per ogni cliente esaminato. Si esaminano 1.000 clienti per inviare 500 email, quindi si spendono 20 dollari. I costi comuni alle due liste si annullano nel confronto. Per il confronto con nessun invio, il costo per email è posto a zero.
 
 | Confronto della nuova lista | Prima del servizio | Dopo il servizio | Intervallo al 95% dopo il servizio |
 |---|---:|---:|---:|
